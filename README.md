@@ -79,5 +79,5 @@ https://<usuario>.github.io/LAbSaber/apps/<paquete>.json
 ## Apps
 
 - **Tile Match** (Godot): aviso desde la versión 0.6.3 (build 12).
-- **DomiNote** (Flutter): aviso listo; entra con la siguiente versión
-  publicada (la 1.8.0, build 17, no lo lleva).
+- **DomiNote** (Flutter): aviso desde la versión 1.8.1 (build 18). La 1.8.0
+  (build 17) no lo lleva.
