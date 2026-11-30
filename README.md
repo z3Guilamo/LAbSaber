@@ -1,0 +1,72 @@
+# LAbSaber · versiones de las apps
+
+Este repositorio, publicado con GitHub Pages, le dice a cada app de LAbSaber
+cuál es su última versión en Google Play. **No contiene las apps**: las
+actualizaciones se siguen instalando desde Play. La app solo lee su archivo
+y, si hay una versión más nueva, avisa y abre su ficha en Play Store.
+
+## Estructura
+
+```
+apps.json                          índice de las apps (lo usa index.html)
+apps/<paquete>.json                versión de cada app (lo lee la app)
+index.html                         página con la tabla de versiones
+.nojekyll                          GitHub Pages sirve los archivos tal cual
+```
+
+Cada app tiene su archivo, nombrado por su paquete de Play (el `applicationId`):
+
+| App        | Paquete                    | Archivo                              |
+|------------|----------------------------|--------------------------------------|
+| Tile Match | `com.labsaber.tilebricked` | `apps/com.labsaber.tilebricked.json` |
+| DomiNote   | `com.labsaber.dominotes`   | `apps/com.labsaber.dominotes.json`   |
+
+## Formato de `apps/<paquete>.json`
+
+```json
+{
+  "nombre": "Tile Match",
+  "paquete": "com.labsaber.tilebricked",
+  "tienda": "https://play.google.com/store/apps/details?id=com.labsaber.tilebricked",
+  "ultima": 13,
+  "ultima_nombre": "0.6.4",
+  "minima": 1,
+  "notas": { "es": "Texto corto del aviso.", "en": "Short update note." }
+}
+```
+
+- `ultima`: **versionCode** de Android (el número entero del build, no el
+  nombre) de la última versión **ya disponible en Play**. Si la app tiene
+  un número menor, avisa con "Actualizar" / "Más tarde".
+- `minima`: versionCode mínimo con el que se puede usar la app. Por debajo,
+  el aviso es obligatorio y la app queda bloqueada hasta actualizar. Normalmente
+  se deja en 1; súbelo solo cuando una versión vieja ya no deba usarse.
+- `ultima_nombre`, `nombre`, `paquete`, `tienda`: informativos (la tabla de
+  `index.html`). Las apps no los necesitan.
+- `notas`: opcional; texto corto que se muestra en el aviso (`es` en español,
+  `en` en los demás idiomas). Vacío = solo el aviso.
+
+La URL de cada app es:
+
+```
+https://<usuario>.github.io/LAbSaber/apps/<paquete>.json
+```
+
+## Al publicar una versión
+
+1. Sube el AAB a Play Console y espera a que la versión esté **disponible**
+   (con un lanzamiento por fases, cuando llegue al 100 %).
+2. Cambia `ultima` (y `ultima_nombre`) en el archivo de la app y haz push.
+   Si lo cambias antes de que esté en Play, el aviso mandará a una ficha que
+   todavía no tiene la actualización.
+3. GitHub Pages tarda 1–2 minutos en publicarlo. Las apps lo leen al arrancar.
+
+## Añadir una app nueva
+
+1. Crea `apps/<paquete>.json` con el formato de arriba.
+2. Añade una fila en `apps.json`.
+3. En la app, al arrancar, descarga ese archivo (con `?t=<hora>` al final
+   para saltarse la caché de GitHub Pages), compara `ultima` y `minima` con
+   su versionCode y abre `tienda` (enlace `https://play.google.com/...`, no
+   `market://`: en los Samsung `market://` pregunta entre Galaxy Store y Play).
+   Referencia: `scripts/update_check.gd` de Tile Match (Godot).

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAbSaber · versiones</title>
+<style>
+  :root { --bg: #f7f5f2; --fg: #1d1b20; --muted: #6b6670; --line: #e2ddd6; --accent: #8a5a00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17151a; --fg: #eeeaf2; --muted: #a39dab; --line: #2e2a33; --accent: #f0b54a; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { margin: 0 0 24px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  code { font-size: 13px; }
+  @media (max-width: 560px) { .hide-sm { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>LAbSaber</h1>
+  <p>Última versión publicada en Google Play de cada app. Las apps leen su archivo para avisar de las actualizaciones.</p>
+  <table>
+    <thead><tr><th>App</th><th>Versión</th><th>Build</th><th>Mínima</th><th class="hide-sm">Archivo</th></tr></thead>
+    <tbody id="apps"><tr><td colspan="5">Cargando…</td></tr></tbody>
+  </table>
+</main>
+<script>
+(async () => {
+  const body = document.getElementById("apps");
+  const cell = (text, cls) => { const td = document.createElement("td"); td.textContent = text; if (cls) td.className = cls; return td; };
+  try {
+    const index = await (await fetch("apps.json?t=" + Date.now())).json();
+    body.textContent = "";
+    for (const app of index.apps) {
+      const tr = document.createElement("tr");
+      let data = {};
+      try { data = await (await fetch(app.archivo + "?t=" + Date.now())).json(); } catch (e) {}
+      const name = document.createElement("td");
+      const link = document.createElement("a");
+      link.href = data.tienda || ("https://play.google.com/store/apps/details?id=" + app.paquete);
+      link.textContent = app.nombre;
+      name.appendChild(link);
+      tr.appendChild(name);
+      tr.appendChild(cell(data.ultima_nombre || "–"));
+      tr.appendChild(cell(data.ultima ?? "–", "num"));
+      tr.appendChild(cell(data.minima ?? "–", "num"));
+      const file = document.createElement("td");
+      file.className = "hide-sm";
+      const flink = document.createElement("a");
+      flink.href = app.archivo;
+      flink.innerHTML = "<code></code>";
+      flink.firstChild.textContent = app.archivo;
+      file.appendChild(flink);
+      tr.appendChild(file);
+      body.appendChild(tr);
+    }
+  } catch (e) {
+    body.innerHTML = "<tr><td colspan='5'>No se pudo cargar apps.json.</td></tr>";
+  }
+})();
+</script>
+</body>
+</html>

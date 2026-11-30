@@ -1,0 +1,7 @@
+{
+  "espacio": "LAbSaber",
+  "apps": [
+    {"nombre": "Tile Match", "paquete": "com.labsaber.tilebricked", "archivo": "apps/com.labsaber.tilebricked.json"},
+    {"nombre": "DomiNote", "paquete": "com.labsaber.dominotes", "archivo": "apps/com.labsaber.dominotes.json"}
+  ]
+}
