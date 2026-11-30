@@ -69,4 +69,15 @@ https://<usuario>.github.io/LAbSaber/apps/<paquete>.json
    para saltarse la caché de GitHub Pages), compara `ultima` y `minima` con
    su versionCode y abre `tienda` (enlace `https://play.google.com/...`, no
    `market://`: en los Samsung `market://` pregunta entre Galaxy Store y Play).
-   Referencia: `scripts/update_check.gd` de Tile Match (Godot).
+   Ejemplos ya hechos:
+   - Godot: `scripts/update_check.gd` de Tile Match.
+   - Flutter: `lib/src/update_check.dart` de DomiNote (con pruebas en
+     `test/update_check_test.dart`).
+4. La app debe usar siempre el paquete de **producción** en la URL y en el
+   enlace a Play, aunque la build de depuración tenga otro `applicationId`.
+
+## Apps
+
+- **Tile Match** (Godot): aviso desde la versión 0.6.3 (build 12).
+- **DomiNote** (Flutter): aviso listo; entra con la siguiente versión
+  publicada (la 1.8.0, build 17, no lo lleva).
