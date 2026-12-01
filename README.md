@@ -11,6 +11,7 @@ y, si hay una versión más nueva, avisa y abre su ficha en Play Store.
 apps.json                          índice de las apps (lo usa index.html)
 apps/<paquete>.json                versión de cada app (lo lee la app)
 index.html                         página con la tabla de versiones
+privacidad/<app>.html              política de privacidad de cada app (es + en)
 .nojekyll                          GitHub Pages sirve los archivos tal cual
 ```
 
@@ -81,3 +82,17 @@ https://<usuario>.github.io/LAbSaber/apps/<paquete>.json
 - **Tile Match** (Godot): aviso desde la versión 0.6.3 (build 12).
 - **DomiNote** (Flutter): aviso desde la versión 1.8.1 (build 18). La 1.8.0
   (build 17) no lo lleva.
+
+## Políticas de privacidad
+
+Cada app tiene su política en `privacidad/`, en español y en inglés en la
+misma página (la URL es la que se pone en Play Console → Contenido de la app
+→ Política de privacidad):
+
+| App          | URL                                                            |
+|--------------|----------------------------------------------------------------|
+| Tile Bricked | https://z3guilamo.github.io/LAbSaber/privacidad/tilebricked.html |
+
+Si una app empieza a recoger datos nuevos (otro SDK, otro servicio), hay que
+actualizar su política y la sección "Seguridad de los datos" de Play Console.
+
