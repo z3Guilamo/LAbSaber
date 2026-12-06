@@ -2,11 +2,11 @@
   "nombre": "DomiNote",
   "paquete": "com.labsaber.dominotes",
   "tienda": "https://play.google.com/store/apps/details?id=com.labsaber.dominotes",
-  "ultima": 18,
-  "ultima_nombre": "1.8.1",
+  "ultima": 19,
+  "ultima_nombre": "1.8.2",
   "minima": 1,
   "notas": {
-    "es": "",
-    "en": ""
+    "es": "Idioma y cantidad de jugadores desde la barra de abajo, editar las partidas ganadas tocando el trofeo e histórico de partidas en Ajustes.",
+    "en": "Language and number of players from the bottom bar, edit games won by tapping the trophy, and match history in Settings."
   }
 }
