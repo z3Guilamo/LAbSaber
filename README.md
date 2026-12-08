@@ -12,6 +12,8 @@ apps.json                          índice de las apps (lo usa index.html)
 apps/<paquete>.json                versión de cada app (lo lee la app)
 index.html                         página con la tabla de versiones
 privacidad/<app>.html              política de privacidad de cada app (es + en)
+ads/<paquete>.json                 anuncios propios de cada app (solo sin conexión)
+ads/<app>/*.webp                   imágenes de esos anuncios (es + en)
 .nojekyll                          GitHub Pages sirve los archivos tal cual
 ```
 
@@ -96,3 +98,32 @@ misma página (la URL es la que se pone en Play Console → Contenido de la app
 Si una app empieza a recoger datos nuevos (otro SDK, otro servicio), hay que
 actualizar su política y la sección "Seguridad de los datos" de Play Console.
 
+## Anuncios propios (`ads/<paquete>.json`)
+
+Anuncios de la propia app que se muestran **solo sin conexión**, en lugar de
+los de AdMob (con conexión nunca salen). Con conexión, la app descarga este
+archivo y sus imágenes y los guarda; sin conexión usa lo guardado.
+
+```json
+{
+  "version": 1,
+  "banners": [
+    {"id": "b_fotos", "accion": "settings",
+     "img": {"es": "ads/dominote/b_fotos_es.webp", "en": "ads/dominote/b_fotos_en.webp"}}
+  ],
+  "intersticiales": [
+    {"id": "i_personaliza", "accion": "settings",
+     "img": {"es": "ads/dominote/i_personaliza_es.webp", "en": "ads/dominote/i_personaliza_en.webp"}}
+  ]
+}
+```
+
+- `img`: rutas relativas a la raíz del repositorio, una por idioma (`es`, `en`;
+  si falta una, se usa la otra).
+- `accion` al tocar el anuncio (funciona sin conexión): `settings` (Ajustes),
+  `levels` (niveles) o `none`.
+- Banners: proporción 6,4:1 (p. ej. 1280x200). Intersticiales: vertical 1080x1920.
+- Para cambiar un anuncio, sube una imagen **con otro nombre** y actualiza el
+  JSON: la app solo descarga las imágenes que aún no tiene y borra las que ya
+  no aparecen en la lista.
+- Por ahora solo los usa la versión de prueba de DomiNote (`apuntes_houseads`).

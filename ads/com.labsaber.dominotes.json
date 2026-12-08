@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "nota": "Anuncios propios de Dominote: solo se muestran SIN conexión. Rutas relativas a la raíz del repositorio.",
+  "banners": [
+    {
+      "id": "b_fotos",
+      "accion": "settings",
+      "img": {
+        "es": "ads/dominote/b_fotos_es.webp",
+        "en": "ads/dominote/b_fotos_en.webp"
+      }
+    },
+    {
+      "id": "b_niveles",
+      "accion": "levels",
+      "img": {
+        "es": "ads/dominote/b_niveles_es.webp",
+        "en": "ads/dominote/b_niveles_en.webp"
+      }
+    },
+    {
+      "id": "b_lisa",
+      "accion": "none",
+      "img": {
+        "es": "ads/dominote/b_lisa_es.webp",
+        "en": "ads/dominote/b_lisa_en.webp"
+      }
+    }
+  ],
+  "intersticiales": [
+    {
+      "id": "i_personaliza",
+      "accion": "settings",
+      "img": {
+        "es": "ads/dominote/i_personaliza_es.webp",
+        "en": "ads/dominote/i_personaliza_en.webp"
+      }
+    },
+    {
+      "id": "i_partidas",
+      "accion": "none",
+      "img": {
+        "es": "ads/dominote/i_partidas_es.webp",
+        "en": "ads/dominote/i_partidas_en.webp"
+      }
+    }
+  ]
+}
