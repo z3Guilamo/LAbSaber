@@ -94,6 +94,7 @@ misma página (la URL es la que se pone en Play Console → Contenido de la app
 | App          | URL                                                            |
 |--------------|----------------------------------------------------------------|
 | Tile Bricked | https://z3guilamo.github.io/LAbSaber/privacidad/tilebricked.html |
+| DomiNote     | https://z3guilamo.github.io/LAbSaber/privacidad/dominote.html    |
 
 Si una app empieza a recoger datos nuevos (otro SDK, otro servicio), hay que
 actualizar su política y la sección "Seguridad de los datos" de Play Console.
